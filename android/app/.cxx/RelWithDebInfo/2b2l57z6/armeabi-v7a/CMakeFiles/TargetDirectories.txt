@@ -1,0 +1,2 @@
+C:/Users/vishw/Green-Finance/green_finance_platforms/android/app/.cxx/RelWithDebInfo/2b2l57z6/armeabi-v7a/CMakeFiles/edit_cache.dir
+C:/Users/vishw/Green-Finance/green_finance_platforms/android/app/.cxx/RelWithDebInfo/2b2l57z6/armeabi-v7a/CMakeFiles/rebuild_cache.dir

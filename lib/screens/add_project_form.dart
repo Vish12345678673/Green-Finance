@@ -56,7 +56,7 @@ class _AddProjectFormState extends State<AddProjectForm> {
     );
   }
 
-  void _submitForm() {
+  /*void _submitForm() {
     if (_formKey.currentState!.validate()) {
       final esgScore = _calculateEsgScore();
       
@@ -90,7 +90,58 @@ class _AddProjectFormState extends State<AddProjectForm> {
       Provider.of<ProjectProvider>(context, listen: false).addProject(project);
       Navigator.of(context).pop();
     }
+  }*/
+
+  void _submitForm() {
+  print('ADD PROJECT BUTTON PRESSED');
+
+  if (!_formKey.currentState!.validate()) {
+    print('FORM VALIDATION FAILED');
+    return;
   }
+
+  print('FORM VALIDATION PASSED');
+
+  final esgScore = _calculateEsgScore();
+
+  final sustainabilityMetrics = {
+    'co2Reduction': double.tryParse(_co2Controller.text) ?? 0,
+    'energySavings': double.tryParse(_energyController.text) ?? 0,
+    'socialImpact': double.tryParse(_socialImpactController.text) ?? 0,
+    'governanceScore': double.tryParse(_governanceController.text) ?? 0,
+    'jobCreation': double.tryParse(_jobsController.text) ?? 0,
+  };
+
+  final investment =
+      double.tryParse(_investmentController.text) ?? 0;
+
+  final analysis = RiskAnalyzer.analyzeProjectRisk(
+    esgScore: esgScore,
+    investment: investment,
+    sustainabilityMetrics: sustainabilityMetrics,
+  );
+
+  final project = Project(
+    id: DateTime.now().toString(),
+    name: _nameController.text,
+    budget: investment,
+    esgScore: esgScore,
+    sustainabilityMetrics: sustainabilityMetrics,
+    roi: analysis['roi'],
+    risks: analysis['risks'],
+  );
+
+  final provider =
+      Provider.of<ProjectProvider>(context, listen: false);
+
+  provider.addProject(project);
+
+  print('PROJECT ADDED: ${project.name}');
+  print('ESG SCORE: ${project.esgScore}');
+  print('TOTAL PROJECTS: ${provider.projects.length}');
+
+  Navigator.of(context).pop();
+}
 
   void _clearForm() {
     _nameController.clear();
